@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080b14"><link rel="icon" type="image/webp" href="../assets/img/favicon.webp"><meta name="description" content="Guía práctica de Simón Díaz para guardar tu portafolio en Git, subirlo a GitHub y sincronizar cambios con OpenCode, sin memorizar comandos."><title>Asistente interactivo · Git y GitHub para no programadores</title><link rel="stylesheet" href="../assets/css/styles.css"><script src="../assets/js/script.js" defer></script><script src="../assets/js/setup.js" defer></script></head>
+<body data-page="asistente"><header class="top"><a class="brand" href="../">Git y GitHub <b>→</b> principiantes<span class="note"> / guía práctica</span></a><button class="top-menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">☰ Menú</button><nav class="top-nav" id="top-nav" aria-label="Secciones de la guía"><a href="../" data-page="inicio">Inicio</a><a href="./" data-page="asistente" class="is-active" aria-current="page">Asistente</a><details class="nav-menu"><summary>Preparar</summary><div class="nav-dropdown"><a href="../herramientas/" data-page="herramientas">01 · Herramientas</a><a href="../instalacion/" data-page="instalacion">02 · Instalación</a><a href="../preparacion/" data-page="preparacion">03 · Preparación</a><a href="../identidad/" data-page="identidad">04 · Identidad</a></div></details><details class="nav-menu"><summary>Practicar</summary><div class="nav-dropdown"><a href="../local/" data-page="local">05 · Repositorio local</a><a href="../remoto/" data-page="remoto">06 · Remoto y push</a><a href="../cambio-local/" data-page="cambio-local">07 · Cambio local</a><a href="../cambio-remoto/" data-page="cambio-remoto">08 · Cambio remoto</a><a href="../fetch-pull/" data-page="fetch-pull">09 · Fetch y pull</a><a href="../vscode/" data-page="vscode">10 · VS Code</a></div></details><details class="nav-menu"><summary>Referencia</summary><div class="nav-dropdown"><a href="../checklist/" data-page="checklist">11 · Lista final</a><a href="../comandos/" data-page="comandos">12 · Biblioteca de comandos</a><a href="../prompts/" data-page="prompts">13 · Prompts OpenCode</a><a href="../recursos/" data-page="recursos">14 · Recursos</a></div></details></nav></header><div class="layout"><main>
+<section class="chapter" id="asistente"><div class="kicker">00 · Configuración guiada</div><h2>Asistente interactivo: prepará Git y GitHub paso a paso</h2><p>Antes de usar GitHub necesitás cuatro cosas: <strong>Git instalado</strong>, tu <strong>nombre y correo de autor</strong>, <strong>GitHub CLI (gh)</strong> y una <strong>sesión iniciada</strong>. Hacé cada paso acá: el asistente te dice qué escribir, verifica lo que te respondió la terminal y guarda tu avance en este navegador.</p>
+<div class="wizard" id="wizard" data-os="win">
+  <div class="wiz-top">
+    <div class="wiz-progress">
+      <div class="wiz-progress-head"><span>Tu progreso</span><strong id="wizCount">0 de 5</strong></div>
+      <div class="wiz-bar" role="progressbar" aria-label="Progreso de configuración" aria-valuemin="0" aria-valuenow="0" aria-valuemax="5"><span id="wizBar"></span></div>
+    </div>
+    <div class="wiz-os" role="group" aria-label="Elegí tu sistema operativo"><span>Tu sistema:</span><button class="os-btn" type="button" data-os="win" aria-pressed="true">Windows</button><button class="os-btn" type="button" data-os="mac" aria-pressed="false">macOS</button><button class="os-btn" type="button" data-os="lin" aria-pressed="false">Linux</button></div>
+  </div>
+
+  <div class="stp" data-step="git">
+    <button class="stp-head" type="button" aria-expanded="false"><span class="stp-num">1</span><span class="stp-title"><strong>Instalar Git</strong><small>El programa que registra el historial de cambios en tu computadora.</small></span><span class="stp-state">Pendiente</span></button>
+    <div class="stp-body" hidden>
+      <div class="os-pane" data-os="win"><ol><li>Entrá a <a target="_blank" rel="noopener noreferrer" href="https://gitforwindows.org/">gitforwindows.org</a> y descargá el instalador.</li><li>Ejecutalo con las opciones recomendadas: rama inicial <code>main</code>, Git disponible desde la línea de comandos, OpenSSH incluido y <strong>Git Credential Manager</strong> activado.</li><li>Cerrá y abrí una <strong>Git Bash nueva</strong> para que se actualice el PATH.</li></ol></div>
+      <div class="os-pane" data-os="mac"><ol><li>Instalá Git desde <a target="_blank" rel="noopener noreferrer" href="https://git-scm.com/download/mac">git-scm.com/download/mac</a> (o aceptá la instalación de las Command Line Tools de Xcode cuando la terminal te la ofrezca).</li><li>Cerrá y abrí una terminal nueva.</li></ol></div>
+      <div class="os-pane" data-os="lin"><ol><li>Abrí una terminal e instalá Git con el gestor de paquetes de tu distribución: <code>sudo apt install git</code> (Debian/Ubuntu), <code>sudo dnf install git</code> (Fedora) o <code>sudo pacman -S git</code> (Arch).</li><li>Cerrá y abrí una terminal nueva.</li></ol></div>
+      <p>Ahora comprobá que quedó instalado:</p>
+      <div class="codebox"><button class="copy" type="button">Copiar</button><pre>git --version</pre></div>
+      <p class="note">La respuesta se parece a <code>git version 2.51.0.windows.1</code>.</p>
+      <div class="chk" data-check="git">
+        <label for="ta-git">Pegá acá lo que mostró la terminal:</label>
+        <textarea id="ta-git" rows="2" spellcheck="false" placeholder="git version 2.51.0.windows.1"></textarea>
+        <div class="chk-actions"><button class="chk-btn" type="button">Verificar</button><button class="skip-btn" type="button">Ya lo tengo: marcar como hecho</button></div>
+        <p class="chk-msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stp" data-step="config">
+    <button class="stp-head" type="button" aria-expanded="false"><span class="stp-num">2</span><span class="stp-title"><strong>Registrar tu nombre y correo</strong><small>La identidad de autor que Git guarda en cada commit.</small></span><span class="stp-state">Pendiente</span></button>
+    <div class="stp-body" hidden>
+      <p>Estos datos van a quedar como <strong>autor de tus commits</strong>. Podés usar tu nombre o apodo y el correo que quieras; no hace falta que coincidan con tu cuenta de GitHub.</p>
+      <div class="form-grid">
+        <label for="f-name">Nombre o apodo<input id="f-name" type="text" autocomplete="name" placeholder="Ana Pérez"></label>
+        <label for="f-email">Correo electrónico<input id="f-email" type="email" autocomplete="email" placeholder="ana@ejemplo.com"></label>
+      </div>
+      <p class="note" id="f-hint">Completá los dos datos y vas a ver tus comandos listos para copiar.</p>
+      <div class="codebox is-empty"><button class="copy" type="button">Copiar</button><pre id="cfg-cmd">Completá tu nombre y tu correo para ver los comandos.</pre></div>
+      <p>Copiá los comandos, pegalos en la terminal y presioná Enter. Después verificá con:</p>
+      <div class="codebox"><button class="copy" type="button">Copiar</button><pre>git config --get user.name
+git config --get user.email</pre></div>
+      <div class="chk" data-check="config">
+        <label for="ta-config">Pegá acá las dos respuestas (nombre y correo):</label>
+        <textarea id="ta-config" rows="2" spellcheck="false" placeholder="Ana Pérez&#10;ana@ejemplo.com"></textarea>
+        <div class="chk-actions"><button class="chk-btn" type="button">Verificar</button><button class="skip-btn" type="button">Ya lo tengo: marcar como hecho</button></div>
+        <p class="chk-msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stp" data-step="gh">
+    <button class="stp-head" type="button" aria-expanded="false"><span class="stp-num">3</span><span class="stp-title"><strong>Instalar GitHub CLI (gh)</strong><small>La herramienta de terminal para operar con GitHub.</small></span><span class="stp-state">Pendiente</span></button>
+    <div class="stp-body" hidden>
+      <div class="os-pane" data-os="win"><ol><li>Entrá a <a target="_blank" rel="noopener noreferrer" href="https://cli.github.com/">cli.github.com</a> y descargá el instalador <code>.msi</code> para Windows.</li><li>Ejecutalo y seguí los pasos con las opciones por defecto.</li><li>Cerrá y abrí una <strong>Git Bash nueva</strong>.</li></ol></div>
+      <div class="os-pane" data-os="mac"><ol><li>Instalalo con Homebrew: <code>brew install gh</code>, o descargá el instalador desde <a target="_blank" rel="noopener noreferrer" href="https://cli.github.com/">cli.github.com</a>.</li><li>Cerrá y abrí una terminal nueva.</li></ol></div>
+      <div class="os-pane" data-os="lin"><ol><li>Instalalo con el gestor de paquetes de tu distribución (por ejemplo, <code>sudo apt install gh</code> en Debian/Ubuntu o <code>sudo dnf install gh</code> en Fedora). También hay instrucciones en <a target="_blank" rel="noopener noreferrer" href="https://cli.github.com/">cli.github.com</a>.</li><li>Cerrá y abrí una terminal nueva.</li></ol></div>
+      <p>Comprobá que quedó instalado:</p>
+      <div class="codebox"><button class="copy" type="button">Copiar</button><pre>gh --version</pre></div>
+      <p class="note">La respuesta se parece a <code>gh version 2.62.0 (2024-07-17)</code>.</p>
+      <div class="chk" data-check="ghv">
+        <label for="ta-ghv">Pegá acá lo que mostró la terminal:</label>
+        <textarea id="ta-ghv" rows="2" spellcheck="false" placeholder="gh version 2.62.0 (2024-07-17)"></textarea>
+        <div class="chk-actions"><button class="chk-btn" type="button">Verificar</button><button class="skip-btn" type="button">Ya lo tengo: marcar como hecho</button></div>
+        <p class="chk-msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stp" data-step="login">
+    <button class="stp-head" type="button" aria-expanded="false"><span class="stp-num">4</span><span class="stp-title"><strong>Iniciar sesión en GitHub</strong><small>Conectá gh con tu cuenta desde el navegador, sin compartir contraseñas.</small></span><span class="stp-state">Pendiente</span></button>
+    <div class="stp-body" hidden>
+      <p>El inicio de sesión lo hacés <strong>vos</strong> en el navegador. Nunca le pases tu contraseña, un token ni el código de verificación a un agente o a otra persona.</p>
+      <ol><li>En Git Bash ejecutá <code>gh auth login</code>.</li><li>Elegí <strong>GitHub.com</strong> → <strong>HTTPS</strong> → <strong>Login with a web browser</strong>.</li><li>Copiá el código de un solo uso que muestra la terminal, pegalo en la página que se abre y autorizá la app.</li><li>Cuando la terminal diga <code>Authentication complete</code>, verificá la sesión con:</li></ol>
+      <div class="codebox"><button class="copy" type="button">Copiar</button><pre>gh auth status</pre></div>
+      <p class="note">Debe aparecer algo como <code>Logged in to github.com account TU_USUARIO (keyring)</code>.</p>
+      <div class="chk" data-check="auth">
+        <label for="ta-auth">Pegá acá lo que mostró <code>gh auth status</code>:</label>
+        <textarea id="ta-auth" rows="3" spellcheck="false" placeholder="github.com&#10;  ✓ Logged in to github.com account tu-usuario (keyring)"></textarea>
+        <div class="chk-actions"><button class="chk-btn" type="button">Verificar</button><button class="skip-btn" type="button">Ya lo tengo: marcar como hecho</button></div>
+        <p class="chk-msg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stp" data-step="repaso">
+    <button class="stp-head" type="button" aria-expanded="false"><span class="stp-num">5</span><span class="stp-title"><strong>Repaso rápido</strong><small>Tres ideas clave antes de pasar a la práctica.</small></span><span class="stp-state">Pendiente</span></button>
+    <div class="stp-body" hidden>
+      <div class="q" data-explain="Git guarda el historial de versiones en tu computadora; GitHub aloja una copia en internet.">
+        <p class="q-text">1. ¿Qué guarda Git en tu computadora?</p>
+        <div class="opts"><button class="opt" type="button" data-ok="true">El historial de versiones de tu proyecto.</button><button class="opt" type="button" data-ok="false" data-why="No: las contraseñas y tokens no se guardan en Git. Para eso está un gestor de credenciales.">Tus contraseñas y tokens.</button><button class="opt" type="button" data-ok="false" data-why="No: la copia en internet es GitHub. Git trabaja primero en tu PC, incluso sin conexión.">Una copia en internet de tu proyecto.</button></div>
+        <p class="fb" role="status" aria-live="polite"></p>
+      </div>
+      <div class="q" data-explain="git config define quién firma los commits en tu PC; gh auth login abre una sesión con tu cuenta de GitHub.">
+        <p class="q-text">2. ¿Qué hace <code>gh auth login</code>?</p>
+        <div class="opts"><button class="opt" type="button" data-ok="false" data-why="No: Git se instala con el instalador o el gestor de paquetes del sistema.">Instala Git en la computadora.</button><button class="opt" type="button" data-ok="true">Inicia una sesión en GitHub desde la terminal.</button><button class="opt" type="button" data-ok="false" data-why="No: el autor de los commits se configura con git config user.name y user.email.">Cambia el nombre que firma tus commits.</button></div>
+        <p class="fb" role="status" aria-live="polite"></p>
+      </div>
+      <div class="q" data-explain="Podés tener un correo de autor en Git distinto de la cuenta con la que iniciás sesión en GitHub.">
+        <p class="q-text">3. ¿El nombre y correo de <code>git config</code> son lo mismo que tu cuenta de GitHub?</p>
+        <div class="opts"><button class="opt" type="button" data-ok="true">No: el autor del commit puede ser distinto de la cuenta autenticada en GitHub.</button><button class="opt" type="button" data-ok="false" data-why="No: son dos cosas separadas. Git guarda la identidad de autor; gh usa tu cuenta de GitHub.">Sí: tienen que ser exactamente los mismos.</button></div>
+        <p class="fb" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wiz-summary">
+    <h3>Resumen de tu configuración</h3>
+    <ul id="wizSummary">
+      <li data-k="git"><span>Git instalado</span><b>Pendiente</b></li>
+      <li data-k="config"><span>Identidad de autor</span><b>Pendiente</b></li>
+      <li data-k="gh"><span>GitHub CLI</span><b>Pendiente</b></li>
+      <li data-k="login"><span>Sesión de GitHub</span><b>Pendiente</b></li>
+    </ul>
+    <p class="wiz-final">✓ Configuración completa. Ya podés seguir con el <a href="../local/" data-page="local">primer repositorio</a> o repasar la <a href="../instalacion/" data-page="instalacion">instalación detallada</a>.</p>
+    <button class="btn reset-btn" type="button">Reiniciar asistente</button>
+  </div>
+</div>
+<p class="note">Tu avance se guarda solo en este navegador. Si preferís ver el detalle completo de cada instalador, seguí con la sección 02.</p></section>
+<nav class="page-nav" aria-label="Navegación entre secciones"><a class="btn" href="../">← Anterior: Inicio</a><a class="btn primary" href="../herramientas/">Siguiente: Herramientas →</a></nav>
+<footer>Una guía para aprender Git y GitHub con OpenCode. El código lo ejecutás vos; la decisión también.</footer>
+</main></div><script>document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const pre=b.parentElement.querySelector('pre');try{await navigator.clipboard.writeText(pre.innerText);b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',2000)}catch{const r=document.createRange();r.selectNodeContents(pre);const s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado: copiá';}});</script></body></html>

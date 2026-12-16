@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080b14"><link rel="icon" type="image/webp" href="../assets/img/favicon.webp"><meta name="description" content="Guía práctica de Simón Díaz para guardar tu portafolio en Git, subirlo a GitHub y sincronizar cambios con OpenCode, sin memorizar comandos."><title>Prompts OpenCode · Git y GitHub para no programadores</title><link rel="stylesheet" href="../assets/css/styles.css"><script src="../assets/js/script.js" defer></script></head>
+<body data-page="prompts"><header class="top"><a class="brand" href="../">Git y GitHub <b>→</b> principiantes<span class="note"> / guía práctica</span></a><button class="top-menu-btn" type="button" aria-expanded="false" aria-controls="top-nav">☰ Menú</button><nav class="top-nav" id="top-nav" aria-label="Secciones de la guía"><a href="../" data-page="inicio">Inicio</a><a href="../asistente/" data-page="asistente">Asistente</a><details class="nav-menu"><summary>Preparar</summary><div class="nav-dropdown"><a href="../herramientas/" data-page="herramientas">01 · Herramientas</a><a href="../instalacion/" data-page="instalacion">02 · Instalación</a><a href="../preparacion/" data-page="preparacion">03 · Preparación</a><a href="../identidad/" data-page="identidad">04 · Identidad</a></div></details><details class="nav-menu"><summary>Practicar</summary><div class="nav-dropdown"><a href="../local/" data-page="local">05 · Repositorio local</a><a href="../remoto/" data-page="remoto">06 · Remoto y push</a><a href="../cambio-local/" data-page="cambio-local">07 · Cambio local</a><a href="../cambio-remoto/" data-page="cambio-remoto">08 · Cambio remoto</a><a href="../fetch-pull/" data-page="fetch-pull">09 · Fetch y pull</a><a href="../vscode/" data-page="vscode">10 · VS Code</a></div></details><details class="nav-menu has-active"><summary>Referencia</summary><div class="nav-dropdown"><a href="../checklist/" data-page="checklist">11 · Lista final</a><a href="../comandos/" data-page="comandos">12 · Biblioteca de comandos</a><a href="./" data-page="prompts" class="is-active" aria-current="page">13 · Prompts OpenCode</a><a href="../recursos/" data-page="recursos">14 · Recursos</a></div></details></nav></header><div class="layout"><main>
+<section class="chapter" id="prompts"><div class="kicker">13 · Prompts de OpenCode (guion del video)</div><h2>Copiá y pegá en OpenCode</h2><p>Estos son los prompts exactos usados en el video. Pegá cada uno en OpenCode, revisá la propuesta, y aprobá paso a paso.</p>
+
+<div class="codebox"><button class="copy" type="button">Copiar</button><pre><strong>Prompt 1 — Diagnóstico</strong>
+Estoy trabajando con la carpeta de mi portafolio. Soy principiante.
+
+Comprobá qué carpeta tenés abierta, si Git y GitHub CLI están disponibles, si ya existe un repositorio Git y qué cuenta figura en el estado de GitHub CLI. Revisá la identidad de autor efectiva sin mostrar credenciales. Explicame los resultados en palabras sencillas.
+
+No modifiques archivos, identidad, repositorios ni sesiones. No hagas commits, push ni pull. No muestres tokens ni códigos. Si no podés comprobar qué cuenta usaría Git para conectarse, decímelo.</pre></div>
+
+<div class="codebox"><button class="copy" type="button">Copiar</button><pre><strong>Prompt 2 — Repositorio local y primer commit</strong>
+Quiero crear un repositorio local para este portafolio.
+
+Primero revisá los archivos y explicame qué pensás incluir. Advertime si encontrás posibles secretos o datos privados sin mostrar su contenido. Confirmá la identidad de autor que se utilizará.
+
+Si esta carpeta aún no es un repositorio, pedime autorización antes de inicializar Git. Después mostrame qué archivos prepararías y esperá otra autorización antes de crear un commit con el mensaje «Primera versión del portafolio».
+
+No cambies la identidad global, no subas archivos ni ejecutes operaciones destructivas. Si ya hay un repositorio o archivos inesperados, detenete y consultame.</pre></div>
+
+<div class="codebox"><button class="copy" type="button">Copiar</button><pre><strong>Prompt 3 — Remoto privado y primer push</strong>
+Quiero conectar este proyecto con un repositorio nuevo y privado de GitHub.
+
+Nombre de usuario esperado: [TU_USUARIO_GITHUB]
+Nombre deseado del repositorio: [NOMBRE_DEL_REPO]
+
+Comprobá la rama actual, el estado del proyecto, el primer commit, los remotos existentes y la cuenta autenticada de GitHub CLI. Mostrame el destino, la visibilidad y los archivos que se enviarían.
+
+Si ya existe un remoto o hay cambios inesperados, detenete y consultame. Si falta autenticación o no podés verificar la cuenta, explicame cómo completarla yo mismo; no pidas ni muestres contraseñas, tokens ni códigos.
+
+Pedime confirmación antes de crear un repositorio privado vacío y conectarlo. Pedime otra confirmación antes de enviar el primer commit. No cambies mis credenciales ni mi identidad global y no uses push forzado.</pre></div>
+
+<div class="codebox"><button class="copy" type="button">Copiar</button><pre><strong>Prompt 4 — Cambio local y push</strong>
+Cambiá el texto de presentación del portafolio por: [TEXTO_DE_PRUEBA].
+
+Después mostrame qué archivo cambió y qué diferencia hay respecto de la versión anterior. Proponé un mensaje de commit. Esperá mi autorización antes de preparar los cambios o crear el commit, y pedime otra confirmación antes de hacer push.
+
+No incluyas archivos ajenos o sensibles ni hagas otras modificaciones.</pre></div>
+
+<div class="codebox"><button class="copy" type="button">Copiar</button><pre><strong>Prompt 5 — Fetch y comparar</strong>
+Quiero comprobar si el repositorio de GitHub tiene cambios que mi copia local todavía no integró.
+
+Primero revisá el estado de trabajo, la rama actual, el remoto y su rama de seguimiento. Si hay cambios locales pendientes o el destino no es el esperado, detenete y avisame.
+
+Luego hacé fetch del remoto y compará la rama local con su referencia remota actualizada. Explicame si hay commits por delante o por detrás y mostrámelos junto con un resumen legible de los archivos o líneas que cambiaron.
+
+No ejecutes pull, merge, rebase ni modifiques archivos del proyecto. Si no hay conexión o no podés comprobar algo, decímelo.</pre></div>
+
+<div class="codebox"><button class="copy" type="button">Copiar</button><pre><strong>Prompt 6 — Pull (integrar cambio remoto)</strong>
+Quiero traer a mi copia local el cambio remoto que acabamos de revisar.
+
+Volvé a comprobar la rama, su referencia remota y que no haya cambios locales pendientes. Explicame la acción propuesta y pedime confirmación. Si la actualización puede hacerse solo avanzando la rama sin crear una fusión, realizá un pull de avance directo únicamente, equivalente a git pull --ff-only.
+
+Si hay divergencias, cambios locales, conflictos, falta de seguimiento o errores, detenete y explicame; no hagas rebase, reset, push forzado ni descartes cambios. Al terminar, mostrame el estado y el texto actualizado.</pre></div>
+
+<div class="codebox"><button class="copy" type="button">Copiar</button><pre><strong>Prompt extra — Configuración inicial (primera vez en una PC)</strong>
+Quiero que me ayudes a configurar Git y GitHub CLI (gh) por primera vez en esta computadora.
+
+Soy principiante. Revisá:
+
+1. Si Git está instalado y su versión (git --version).
+2. Si GitHub CLI está instalado y su versión (gh --version).
+3. La identidad de autor actual de Git (user.name y user.email). Si no están seteadas, pedime los datos y configurá globalmente.
+4. El estado de autenticación de gh (gh auth status). Si no está autenticado, guiame para hacer gh auth login sin mostrar tokens ni códigos.
+5. Que Git pueda autenticarse con GitHub (HTTPS + Credential Manager o SSH). Si hace falta, explicame cómo completar el login yo mismo en el navegador.
+
+En cada paso: mostrame el comando antes de ejecutarlo, explicame qué hace, y pedime confirmación. No cambies nada sin mi OK. No muestres credenciales. Al final, dame un resumen de qué quedó configurado y qué comandos puedo usar para verificarlo yo mismo.</pre></div>
+
+<div class="callout"><p><strong>Regla de oro:</strong> los prompts van en <strong>OpenCode</strong>, no en Git Bash. Los bloques <code>bash</code> de la guía son referencia manual si querés hacerlo vos. <strong>No ejecutes ambos caminos para la misma operación.</strong></p></div></section>
+<nav class="page-nav" aria-label="Navegación entre secciones"><a class="btn" href="../comandos/">← Anterior: Biblioteca de comandos</a><a class="btn primary" href="../recursos/">Siguiente: Recursos →</a></nav>
+<footer>Una guía para aprender Git y GitHub con OpenCode. El código lo ejecutás vos; la decisión también.</footer>
+</main></div><script>document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const pre=b.parentElement.querySelector('pre');try{await navigator.clipboard.writeText(pre.innerText);b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',2000)}catch{const r=document.createRange();r.selectNodeContents(pre);const s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado: copiá';}});</script></body></html>

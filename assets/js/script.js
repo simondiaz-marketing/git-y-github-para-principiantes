@@ -12,7 +12,6 @@
 
   const brand = document.querySelector('.brand');
   if (brand) {
-    brand.href = '#inicio';
     brand.removeAttribute('target');
     brand.removeAttribute('rel');
     brand.innerHTML = 'Simón Díaz <span>· Marketing Digital</span>';
@@ -30,7 +29,11 @@
     sidebar.insertBefore(toggle, sidebarTitle);
 
     sidebar.querySelectorAll('nav a').forEach((link, index) => {
-      link.dataset.short = index === 0 ? '⌂' : String(index + 1).padStart(2, '0');
+      const numbered = link.textContent.trim().match(/^(\d+)\s*·/);
+      if (numbered) link.dataset.short = numbered[1];
+      else if (link.dataset.page === 'inicio') link.dataset.short = '⌂';
+      else if (link.dataset.page === 'asistente') link.dataset.short = 'IA';
+      else link.dataset.short = String(index + 1).padStart(2, '0');
     });
     const navigation = sidebar.querySelector('nav');
 
@@ -79,6 +82,44 @@
     });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') closeMobileMenu();
+    });
+  }
+
+  const topNav = document.querySelector('.top-nav');
+  const topMenuButton = document.querySelector('.top-menu-btn');
+  if (topNav && topMenuButton) {
+    const setMenuOpen = (open) => {
+      topNav.classList.toggle('is-open', open);
+      topMenuButton.setAttribute('aria-expanded', String(open));
+    };
+
+    topMenuButton.addEventListener('click', () => {
+      setMenuOpen(!topNav.classList.contains('is-open'));
+    });
+
+    topNav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setMenuOpen(false);
+    });
+
+    topNav.querySelectorAll('details').forEach((details) => {
+      details.addEventListener('toggle', () => {
+        if (!details.open) return;
+        topNav.querySelectorAll('details').forEach((other) => {
+          if (other !== details) other.open = false;
+        });
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (topNav.contains(event.target) || topMenuButton.contains(event.target)) return;
+      topNav.querySelectorAll('details[open]').forEach((details) => { details.open = false; });
+      setMenuOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      topNav.querySelectorAll('details[open]').forEach((details) => { details.open = false; });
+      setMenuOpen(false);
     });
   }
 
@@ -132,22 +173,18 @@
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
 
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = sidebar?.querySelectorAll('nav a');
-  if (sections.length && navLinks && 'IntersectionObserver' in window) {
-    const activeObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach((link) => {
-          const isActive = link.getAttribute('href') === `#${entry.target.id}`;
-          link.classList.toggle('is-active', isActive);
-          if (isActive) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
-      });
-    }, { rootMargin: '-20% 0px -65% 0px' });
-
-    sections.forEach((section) => activeObserver.observe(section));
+  const navLinks = document.querySelectorAll('.top-nav a, .side nav a');
+  if (navLinks.length) {
+    const currentPage = document.body.dataset.page || 'inicio';
+    navLinks.forEach((link) => {
+      const isActive = link.dataset.page === currentPage;
+      link.classList.toggle('is-active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
   }
 
   const canvas = document.createElement('canvas');
