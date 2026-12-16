@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<script>
+window.contextInfo = {"files":[],"materials":[],"crafts":[]};
+document.addEventListener('click', function(e) {
+  var anchor = e.target.closest('a');
+  if (anchor) {
+    var href = anchor.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      var targetId = href.slice(1);
+      var target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }
+});
+</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080b14"><link rel="icon" type="image/webp" href="assets/img/favicon.webp"><meta name="description" content="Guía práctica de Simón Díaz para guardar tu portafolio en Git, subirlo a GitHub y sincronizar cambios con OpenCode, sin memorizar comandos."><title>Git y GitHub para no programadores · Simón Díaz</title><link rel="stylesheet" href="assets/css/styles.css"><script src="assets/js/script.js" defer></script><style>
+</style></head><body><header class="top"><a class="brand" href="#inicio">Git y GitHub <b>→</b> principiantes<span class="note"> / guía práctica</span></a><a class="small" href="#recursos">Recursos oficiales ↗</a></header><div class="layout"><aside class="side"><strong>En esta guía</strong><nav><a href="#inicio">Inicio</a><a href="#herramientas">01 · Herramientas</a><a href="#preparacion">02 · Preparación</a><a href="#identidad">03 · Identidad</a><a href="#local">04 · Repositorio local</a><a href="#remoto">05 · Remoto y push</a><a href="#cambio-local">06 · Cambio local</a><a href="#cambio-remoto">07 · Cambio remoto</a><a href="#fetch-pull">08 · Fetch y pull</a><a href="#checklist">09 · Lista final</a><a href="#recursos">10 · Recursos</a></nav></aside><main><section class="hero" id="inicio"><div class="eyebrow">GUÍA PRÁCTICA · NIVEL INICIAL</div><h1>Git y GitHub<br><span>para no programadores</span></h1><p class="lead">Creaste tu portafolio con IA. Ahora aprendé a guardarlo en Git, subirlo a GitHub y traer cambios remotos usando OpenCode — sin memorizar comandos, entendiendo qué pasa en cada paso.</p><div class="hero-actions"><a class="btn primary" href="#herramientas">Empezar la guía ↓</a><a class="btn" href="#checklist">Ir a la lista final</a><button class="btn" onclick="window.print()">Imprimir / guardar PDF</button></div><div class="flow"><div><em>01 · PREPARAR</em>Git, GitHub CLI, OpenCode</div><div><em>02 · LOCAL</em>Repo y primer commit</div><div><em>03 · REMOTO</em>GitHub privado + push</div><div><em>04 · SINCRONIZAR</em>Fetch, comparar, pull</div></div></section>
+
+<section class="chapter" id="herramientas"><div class="kicker">01 · Tu caja de herramientas</div><h2>Qué hace cada herramienta</h2><p>No necesitás usar todas desde el día uno. Esta guía muestra el recorrido con OpenCode, pero podés hacer lo mismo desde la terminal directamente.</p><div class="grid"><article class="card"><span class="pill">VERSIONES</span><h3>Git</h3><p>Registra el historial de cambios en tu computadora. Funciona sin internet. <a target="_blank" rel="noopener noreferrer" href="https://git-scm.com/">Sitio oficial ↗</a></p></article><article class="card"><span class="pill">PLATAFORMA</span><h3>GitHub</h3><p>Aloja repositorios Git en la nube y facilita compartir y colaborar. <a target="_blank" rel="noopener noreferrer" href="https://github.com/">Sitio oficial ↗</a></p></article><article class="card"><span class="pill">TERMINAL</span><h3>Git Bash</h3><p>Terminal que viene con Git para Windows. Desde acá se ejecutan comandos. <a target="_blank" rel="noopener noreferrer" href="https://gitforwindows.org/">Sitio oficial ↗</a></p></article><article class="card"><span class="pill">CLI</span><h3>GitHub CLI (gh)</h3><p>Herramienta de terminal separada de Git para operar con GitHub (crear repos, ver cuenta). Su comando es <code>gh</code>. <a target="_blank" rel="noopener noreferrer" href="https://cli.github.com/">Sitio oficial ↗</a></p></article><article class="card"><span class="pill">AGENTE</span><h3>OpenCode</h3><p>Agente de IA que revisa el proyecto y ejecuta los pasos. Vos decidís qué se guarda, en qué cuenta y cuándo se sube. <a target="_blank" rel="noopener noreferrer" href="https://opencode.ai/">Sitio oficial ↗</a></p></article><article class="card"><span class="pill">EDITOR</span><h3>VS Code</h3><p>Editor para ver archivos y cambios de forma visual. <a target="_blank" rel="noopener noreferrer" href="https://code.visualstudio.com/">Sitio oficial ↗</a></p></article></div><p class="note"><strong>Clave:</strong> Git = versiones en tu PC · GitHub = copia en internet · <code>git</code> y <code>gh</code> son comandos distintos · OpenCode ejecuta, vos aprobás.</p></section>
+
+<section class="chapter" id="preparacion"><div class="kicker">02 · Preparación breve</div><h2>Instalá Git y abrí el proyecto</h2><p>Para esta demostración usamos Windows. Si no tenés Git, entrá al sitio oficial de Git para Windows, descargá el instalador y seguí las opciones recomendadas. Cuando aparezca la elección del editor, podés seleccionar VS Code o el Bloc de notas. Si el instalador ofrece Git Credential Manager, conservalo para facilitar la autenticación.</p><div class="callout"><p><strong>Grabación:</strong> el recorrido detallado de instalación queda para el recurso complementario. Acá mostramos solo la verificación con <code>git --version</code>.</p></div><ol><li>Verificá que Git responda: <code>git --version</code> en Git Bash.</li><li>Tene lista tu carpeta <code>mi-portafolio</code> con <code>index.html</code> (y sus CSS/JS/imágenes) que abra correctamente en el navegador.</li><li>Confirmá que no haya contraseñas, claves API, tokens ni datos privados en el proyecto.</li><li>Tené instalados y configurados: GitHub CLI (<code>gh</code>), OpenCode (con modelo y permisos), VS Code.</li><li>Usá una cuenta <strong>nueva de GitHub de prueba</strong> para la demostración. Comprobá <code>gh auth status</code> sin mostrar tokens.</li></ol><p class="note">El recurso complementario cubre instalación, autenticación, configuración de identidad, prompts, errores y recuperación.</p></section>
+
+<section class="chapter" id="identidad"><div class="kicker">03 · Identidad y cuenta</div><h2>Dos datos que no se confunden</h2><div class="grid"><div class="card"><span class="pill">GIT</span><h3>Autor de commits</h3><p>Nombre y correo que Git guarda en cada commit. Puede ser distinto a tu cuenta de GitHub. <code>git config user.name</code> y <code>git config user.email</code></p></div><div class="card"><span class="pill">GITHUB</span><h3>Cuenta autenticada</h3><p>La cuenta que usa <code>gh</code> y Git para empujar/traer cambios al remoto. Debe tener permisos en el repositorio.</p></div></div><p>En esta guía: <strong>conservamos la identidad global de Git</strong> y usamos una cuenta de prueba de GitHub distinta. El correo del autor puede quedar visible en el historial; si no está asociado a la cuenta de prueba, GitHub no atribuye los commits a ese perfil. No hace falta cambiar la configuración global solo para usar otra cuenta.</p><div class="callout warn"><p><strong>Seguridad:</strong> el inicio de sesión y cualquier código de verificación los completás vos en el navegador. No des contraseñas, tokens ni códigos al agente.</p></div></section>
+
+<section class="chapter" id="local"><div class="kicker">04 · Repositorio local</div><h2>Creá tu primera versión en la PC</h2><p>Un repositorio local es tu proyecto en la computadora junto con la información que Git usa para llevar su historial. Antes de inicializar, revisamos qué hay en la carpeta.</p>
+
+<h3>Prompt 1: diagnóstico</h3><div class="codebox"><button class="copy" type="button">Copiar</button><pre>Estoy trabajando con la carpeta de mi portafolio. Soy principiante.
+
+Comprobá qué carpeta tenés abierta, si Git y GitHub CLI están disponibles, si ya existe un repositorio Git y qué cuenta figura en el estado de GitHub CLI. Revisá la identidad de autor efectiva sin mostrar credenciales. Explicame los resultados en palabras sencillas.
+
+No modifiques archivos, identidad, repositorios ni sesiones. No hagas commits, push ni pull. No muestres tokens ni códigos. Si no podés comprobar qué cuenta usaría Git para conectarse, decímelo.</pre></div>
+
+<p><strong>Acción:</strong> revisar que sea la carpeta correcta y que no haya un repositorio o remoto previo inesperado. Si algo no coincide, parar y revisar.</p>
+
+<h3>Prompt 2: inicialización y primer commit</h3><div class="codebox"><button class="copy" type="button">Copiar</button><pre>Quiero crear un repositorio local para este portafolio.
+
+Primero revisá los archivos y explicame qué pensás incluir. Advertime si encontrás posibles secretos o datos privados sin mostrar su contenido. Confirmá la identidad de autor que se utilizará.
+
+Si esta carpeta aún no es un repositorio, pedime autorización antes de inicializar Git. Después mostrame qué archivos prepararías y esperá otra autorización antes de crear un commit con el mensaje «Primera versión del portafolio».
+
+No cambies la identidad global, no subas archivos ni ejecutes operaciones destructivas. Si ya hay un repositorio o archivos inesperados, detenete y consultame.</pre></div>
+
+<p><strong>Acción:</strong> aprobar únicamente después de revisar. Mostrar la confirmación real del primer commit y la rama actual.</p>
+<div class="callout"><p><strong>Concepto:</strong> un <strong>commit</strong> es un punto registrado en el historial. Esta primera versión existe en tu computadora: todavía no está en GitHub.</p></div></section>
+
+<section class="chapter" id="remoto"><div class="kicker">05 · Remoto y primer push</div><h2>Conectá con GitHub y enviá la primera versión</h2><p>Ahora necesitamos el repositorio remoto: una copia en GitHub con la que vamos a intercambiar cambios. La referencia local al remoto suele llamarse <code>origin</code>. Usaremos GitHub CLI para crear un repo <strong>privado</strong> y conectarlo.</p>
+
+<h3>Prompt 3: crear y conectar remoto</h3><div class="codebox"><button class="copy" type="button">Copiar</button><pre>Quiero conectar este proyecto con un repositorio nuevo y privado de GitHub.
+
+Nombre de usuario esperado: [USUARIO DE PRUEBA]
+Nombre deseado del repositorio: [NOMBRE DEL REPOSITORIO]
+
+Comprobá la rama actual, el estado del proyecto, el primer commit, los remotos existentes y la cuenta autenticada de GitHub CLI. Mostrame el destino, la visibilidad y los archivos que se enviarían.
+
+Si ya existe un remoto o hay cambios inesperados, detenete y consultame. Si falta autenticación o no podés verificar la cuenta, explicame cómo completarla yo mismo; no pidas ni muestres contraseñas, tokens ni códigos.
+
+Pedime confirmación antes de crear un repositorio privado vacío y conectarlo. Pedime otra confirmación antes de enviar el primer commit. No cambies mis credenciales ni mi identidad global y no uses push forzado.</pre></div>
+
+<p><strong>Acción:</strong> revisar y autorizar la creación; luego revisar y autorizar el primer envío. Comprobar en GitHub la cuenta, la visibilidad, los archivos y el primer commit.</p>
+<div class="callout"><p><strong>Concepto:</strong> el envío se llama <strong>push</strong>. Ahora podemos ver la primera versión en GitHub. Importante: subir el repositorio no publica automáticamente el portafolio como página web para visitantes; eso requiere otro paso (Netlify, Vercel, GitHub Pages…).</p></div></section>
+
+<section class="chapter" id="cambio-local"><div class="kicker">06 · Cambio local y push</div><h2>Modificá, revisá, guardá y subí</h2><p>Vamos a pedir un cambio sencillo en la presentación del portafolio. Así vemos el recorrido completo: modificar, revisar, guardar una versión (commit) y enviarla (push).</p>
+
+<h3>Prompt 4: cambio local y envío</h3><div class="codebox"><button class="copy" type="button">Copiar</button><pre>Cambiá el texto de presentación del portafolio por: [TEXTO DE PRUEBA].
+
+Después mostrame qué archivo cambió y qué diferencia hay respecto de la versión anterior. Proponé un mensaje de commit. Esperá mi autorización antes de preparar los cambios o crear el commit, y pedime otra confirmación antes de hacer push.
+
+No incluyas archivos ajenos o sensibles ni hagas otras modificaciones.</pre></div>
+
+<p><strong>Acción:</strong> mostrar el cambio y la comparación (diff); aprobar commit y push por separado; actualizar GitHub y comprobar que aparezca el nuevo commit. Antes de continuar, confirmar que no hay cambios locales pendientes y que local y remoto quedaron sincronizados.</p>
+<div class="callout"><p><strong>Clave:</strong> guardar el archivo ≠ hacer commit ≠ hacer push. Por eso terminamos comprobando el resultado en GitHub.</p></div></section>
+
+<section class="chapter" id="cambio-remoto"><div class="kicker">07 · Cambio remoto (para fetch)</div><h2>Simulá un cambio hecho en GitHub</h2><p>Para demostrar <code>fetch</code> y <code>pull</code>, necesitamos un cambio que exista en el remoto pero no en tu PC. Podría pasar porque trabajaste desde otro equipo o alguien con permiso modificó algo.</p>
+
+<ol><li>En el repositorio privado de prueba en GitHub, entrá al archivo <code>index.html</code>.</li><li>Editá directamente en la interfaz web: cambá una frase distinta y fácil de identificar.</li><li>Confirmá el cambio (commit) directamente en la rama principal del repositorio de prueba.</li></ol>
+
+<p><strong>Acción:</strong> crear el commit en GitHub y mostrar el nuevo texto allí. <strong>No modificar la copia local durante este paso.</strong></p>
+<div class="callout"><p>Este cambio ya está en GitHub, pero todavía no lo integramos en los archivos de tu computadora. Vamos a consultarlo antes de traerlo.</p></div></section>
+
+<section class="chapter" id="fetch-pull"><div class="kicker">08 · Fetch y pull: consultar, luego integrar</div><h2>Primero fetch (consultar), después pull (integrar)</h2><p><strong>Fetch</strong> consulta el remoto y descarga las novedades de su historial a las referencias de seguimiento locales, pero <strong>no modifica automáticamente los archivos con los que estás trabajando</strong>. Para saber qué cambió, hay que comparar la rama local con la referencia remota actualizada.</p>
+
+<h3>Prompt 5: fetch y comparar</h3><div class="codebox"><button class="copy" type="button">Copiar</button><pre>Quiero comprobar si el repositorio de GitHub tiene cambios que mi copia local todavía no integró.
+
+Primero revisá el estado de trabajo, la rama actual, el remoto y su rama de seguimiento. Si hay cambios locales pendientes o el destino no es el esperado, detenete y avisame.
+
+Luego hacé fetch del remoto y compará la rama local con su referencia remota actualizada. Explicame si hay commits por delante o por detrás y mostrámelos junto con un resumen legible de los archivos o líneas que cambiaron.
+
+No ejecutes pull, merge, rebase ni modifiques archivos del proyecto. Si no hay conexión o no podés comprobar algo, decímelo.</pre></div>
+
+<p><strong>Acción:</strong> mostrar la salida real: antes/después, commit remoto pendiente y diferencia. Confirmar que el archivo local todavía conserva el texto anterior.</p>
+
+<div class="callout"><p>Ahí vemos el cambio que hicimos en GitHub. Como ya lo revisamos y queremos incorporarlo, ahora sí pedimos <strong>pull</strong>. Pull obtiene e integra cambios del remoto en nuestra rama local.</p></div>
+
+<h3>Prompt 6: integrar con autorización</h3><div class="codebox"><button class="copy" type="button">Copiar</button><pre>Quiero traer a mi copia local el cambio remoto que acabamos de revisar.
+
+Volvé a comprobar la rama, su referencia remota y que no haya cambios locales pendientes. Explicame la acción propuesta y pedime confirmación. Si la actualización puede hacerse solo avanzando la rama sin crear una fusión, realizá un pull de avance directo únicamente, equivalente a git pull --ff-only.
+
+Si hay divergencias, cambios locales, conflictos, falta de seguimiento o errores, detenete y explicame; no hagas rebase, reset, push forzado ni descartes cambios. Al terminar, mostrame el estado y el texto actualizado.</pre></div>
+
+<p><strong>Acción:</strong> autorizar; mostrar que el archivo local ahora contiene la frase nueva. Si falla, detenerse y no afirmar que se integró.</p></section>
+
+<section class="chapter" id="checklist"><div class="kicker">09 · Para terminar</div><h2>Lista de comprobación</h2><p>Marcá lo que ya completaste. El progreso es temporal y se reinicia al actualizar la página.</p><div class="checklist"><label><input type="checkbox"> Git instalado y verificado con <code>git --version</code>.</label><label><input type="checkbox"> GitHub CLI, OpenCode y VS Code listos; cuenta de prueba de GitHub autenticada.</label><label><input type="checkbox"> Carpeta <code>mi-portafolio</code> sin secretos; <code>index.html</code> abre en el navegador.</label><label><input type="checkbox"> Identidad de autor de Git confirmada; cuenta de GitHub de prueba distinta (opcional).</label><label><input type="checkbox"> Repositorio local inicializado y primer commit «Primera versión del portafolio».</label><label><input type="checkbox"> Repositorio remoto privado creado en GitHub y conectado como <code>origin</code>.</label><label><input type="checkbox"> Primer push completado; commit visible en GitHub.</label><label><input type="checkbox"> Cambio local hecho, commit y push aprobados por separado; sincronizado.</label><label><input type="checkbox"> Cambio remoto creado en GitHub (edición web) para demostración de fetch.</label><label><input type="checkbox"> Fetch ejecutado; comparación mostrada; archivo local aún sin el cambio remoto.</label><label><input type="checkbox"> Pull autorizado e integrado (fast-forward); archivo local actualizado.</label><label><input type="checkbox"> Entendí: commit local ≠ push; fetch ≠ pull; el agente ejecuta, yo apruebo.</label></div><p><button class="btn" type="button" onclick="document.querySelectorAll('.checklist input').forEach(el=>el.checked=false)">Reiniciar lista</button></p></section>
+
+<section class="chapter" id="recursos"><div class="kicker">10 · Para profundizar</div><h2>Biblioteca de recursos oficiales</h2><p>Guardá estos enlaces para consultar la documentación cuando la necesites.</p><h3>Herramientas base</h3><ul><li><a target="_blank" rel="noopener noreferrer" href="https://git-scm.com/">Git</a> y <a target="_blank" rel="noopener noreferrer" href="https://gitforwindows.org/">Git para Windows (incluye Git Bash)</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://cli.github.com/">GitHub CLI (gh)</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://github.com/">GitHub</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://opencode.ai/">OpenCode</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://code.visualstudio.com/">Visual Studio Code</a></li></ul><h3>Guías de Git y GitHub</h3><ul><li><a target="_blank" rel="noopener noreferrer" href="https://git-scm.com/doc">Documentación oficial de Git</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://docs.github.com/es/get-started/start-your-journey/git-and-github-learning-resources">Recursos de aprendizaje de GitHub</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://docs.github.com/es/github-cli/github-cli/about-github-cli">Acerca de GitHub CLI</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://docs.github.com/es/authentication/connecting-to-github-with-ssh">Autenticación con SSH</a> (alternativa a HTTPS + Credential Manager)</li></ul><h3>Referencia rápida de comandos usados</h3><ul><li><code>git --version</code> — verifica instalación</li><li><code>git init</code> — inicializa repositorio local</li><li><code>git add .</code> — prepara archivos</li><li><code>git commit -m "mensaje"</code> — crea commit</li><li><code>git remote add origin &lt;url&gt;</code> — conecta remoto</li><li><code>git push -u origin main</code> — primer envío (establece seguimiento)</li><li><code>git push</code> — envíos posteriores</li><li><code>git fetch</code> — consulta remoto (no modifica archivos de trabajo)</li><li><code>git status</code> — estado del árbol de trabajo</li><li><code>git diff</code> — muestra diferencias</li><li><code>git pull --ff-only</code> — integra solo si es avance directo</li></ul><h3>Prompt extra: configuración inicial de Git y GitHub CLI</h3><p>Usá este prompt la primera vez que abrás OpenCode en una máquina nueva para que te guíe paso a paso en la configuración.</p><div class="codebox"><button class="copy" type="button">Copiar</button><pre>Quiero que me ayudes a configurar Git y GitHub CLI (gh) por primera vez en esta computadora.
+
+Soy principiante. Revisá:
+
+1. Si Git está instalado y su versión (git --version).
+2. Si GitHub CLI está instalado y su versión (gh --version).
+3. La identidad de autor actual de Git (user.name y user.email). Si no están seteadas, pedime los datos y configurá globalmente.
+4. El estado de autenticación de gh (gh auth status). Si no está autenticado, guiame para hacer gh auth login sin mostrar tokens ni códigos.
+5. Que Git pueda autenticarse con GitHub (HTTPS + Credential Manager o SSH). Si hace falta, explicame cómo completar el login yo mismo en el navegador.
+
+En cada paso: mostrame el comando antes de ejecutarlo, explicame qué hace, y pedime confirmación. No cambies nada sin mi OK. No muestres credenciales. Al final, dame un resumen de qué quedó configurado y qué comandos puedo usar para verificarlo yo mismo.</pre></div>
+
+<h3>Publicar tu portafolio como web (paso siguiente)</h3><ul><li><a target="_blank" rel="noopener noreferrer" href="https://pages.github.com/">GitHub Pages</a> — gratis desde tu repo</li><li><a target="_blank" rel="noopener noreferrer" href="https://www.netlify.com/">Netlify</a> — conecta repo y publica</li><li><a target="_blank" rel="noopener noreferrer" href="https://vercel.com/">Vercel</a> — alternativa similar</li></ul><p class="note"><a target="_blank" rel="noopener noreferrer" href="https://simondiaz-marketing.vercel.app/">Portfolio de Simón Díaz ↗</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@simondiaz.marketingdigital">Canal de YouTube ↗</a></p></section>
+
+<footer>Una guía para aprender Git y GitHub con OpenCode. El código lo ejecutás vos; la decisión también.</footer></main></div><script>document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const pre=b.parentElement.querySelector('pre');try{await navigator.clipboard.writeText(pre.innerText);b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',2000)}catch{const r=document.createRange();r.selectNodeContents(pre);const s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado: copiá';}});</script></body></html>
